@@ -1,144 +1,128 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
-
-  extends: [
-    "config:recommended",
-    ":dependencyDashboard",
-  ],
+  extends: ["config:recommended"],
 
   dependencyDashboard: {
     enabled: true,
     title: "Renovate Dependency Dashboard",
-    // The top-level `labels` below only applies to MRs; the dashboard
-    // issue needs its own.
+    // The top-level `labels` only applies to MRs.
     labels: ["dependencies"],
   },
-
-  // "chore(deps): update <dep> to <version>", as in the other projects. No
-  // issue number: the MR title lint skips renovate/* branches (see
-  // .lint:mr-title:rules).
+  labels: ["dependencies"],
+  timezone: "Europe/Paris",
   semanticCommits: "enabled",
   semanticCommitType: "chore",
   semanticCommitScope: "deps",
-
   commitBodyTable: true,
-
+  // Renovate's default, spelled out: the MR lints, where a repo has them,
+  // recognize Renovate's branches by this prefix.
   branchPrefix: "renovate/",
-  labels: ["dependencies"],
-  rebaseWhen: "behind-base-branch",
-  prConcurrentLimit: 10,
-  // Disable hourly rate limiting; prConcurrentLimit already caps how
-  // many MRs can be open at once, so the default prHourlyLimit: 2 just
-  // queues legitimate updates under "Rate-Limited" on the dashboard.
-  prHourlyLimit: 0,
 
+  prConcurrentLimit: 10,
+  // prConcurrentLimit already caps open MRs; the default prHourlyLimit only
+  // parks updates under "Rate-Limited".
+  prHourlyLimit: 0,
   // Leaves a week for a broken or compromised release to be caught and pulled
   // before it reaches us. Security fixes opt out in vulnerabilityAlerts.
   minimumReleaseAge: "7 days",
 
   rangeStrategy: "pin",
+  lockFileMaintenance: {
+    enabled: true,
+  },
 
-  // Renovate ships no native manager for GitLab CI components, so track
-  // them via a regex manager backed by the gitlab-tags datasource.
-  customManagers: [
-    {
-      customType: "regex",
-      managerFilePatterns: [
-        "(^|/)\\.gitlab/ci/.*\\.ya?ml$",
-        "(^|/)\\.gitlab-ci\\.ya?ml$",
-      ],
-      matchStrings: [
-        // `$` excluded from the host class: variable hosts are skipped, not
-        // captured into the unresolvable `https://$CI_SERVER_FQDN`.
-        "component:\\s+(?<registryUrl>[^/\\s$]+)/(?<depName>[^@\\s]+)@(?<currentValue>[^\\s]+)",
-      ],
-      datasourceTemplate: "gitlab-tags",
-      registryUrlTemplate: "https://{{registryUrl}}",
-      versioningTemplate: "semver",
-    },
-    // Values pinned next to a `# renovate:` comment, for versions written
-    // twice (the OpenTofu component's inputs mirror its include ref and the
-    // mise.toml opentofu pin).
-    {
-      customType: "regex",
-      managerFilePatterns: ["/^\\.gitlab/ci/.+\\.gitlab-ci\\.yml$/"],
-      matchStrings: [
-        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: packageName=(?<packageName>\\S+))?(?: registryUrl=(?<registryUrl>\\S+))?\\s+\\S+:\\s*\"?(?<currentValue>[^\"\\s]+)\"?",
-      ],
-      extractVersionTemplate: "^v?(?<version>.+)$",
-    },
-  ],
-
-  // Lets the gitlabci-include manager resolve the OpenTofu component's
-  // `$CI_SERVER_FQDN/...` include ref.
   gitlabci: {
+    // Resolves `$CI_SERVER_FQDN/...` component includes.
     registryAliases: {
       $CI_SERVER_FQDN: "gitlab.com",
     },
   },
 
-  // Refreshes the units' .terraform.lock.hcl files.
-  lockFileMaintenance: {
-    enabled: true,
-  },
+  customManagers: [
+    // Versions written twice (e.g. a component input mirroring a mise.toml pin)
+    // carry a `# renovate:` comment so the second copy moves too.
+    {
+      customType: "regex",
+      managerFilePatterns: ["/^\\.gitlab/ci/.+\\.gitlab-ci\\.yml$/"],
+      matchStrings: [
+        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: packageName=(?<packageName>\\S+))?(?: registryUrl=(?<registryUrl>\\S+))?\\s+\\S+:\\s*"?(?<currentValue>[^"\\s]+)"?',
+      ],
+      extractVersionTemplate: "^v?(?<version>.+)$",
+    },
+  ],
 
   packageRules: [
+    // --- Automerge baseline ---------------------------------------------------
     {
-      matchManagers: ["mise"],
-      groupName: "mise tools",
-    },
-    {
-      matchManagers: ["github-actions"],
-      groupName: "github actions",
-    },
-    // github-actions: the only workflow mirrors releases to GitHub on tag
-    // push, so a bad bump just skips a GitHub release entry (re-run fixes it).
-    {
-      matchManagers: ["mise", "gradle", "gitlabci", "gitlabci-include", "github-actions"],
-      matchUpdateTypes: ["patch", "minor"],
+      matchUpdateTypes: ["patch", "minor", "pin", "digest"],
       automerge: true,
-      automergeType: "pr",
-      platformAutomerge: true,
     },
-    // openapi-generator is the core library this plugin wraps. Patches
-    // automerge (covered by the rule above); keep minor manual since
-    // behavior may change.
     {
-      matchManagers: ["gradle"],
-      matchPackageNames: ["org.openapitools:openapi-generator"],
-      matchUpdateTypes: ["minor"],
+      matchUpdateTypes: ["major"],
       automerge: false,
     },
-    {
-      matchManagers: ["gitlabci", "gitlabci-include"],
-      groupName: "CI Images",
-    },
-    // Modules provision the tokens CI authenticates with; a bad bump locks
-    // the pipeline out of the project.
+    // Modules provision the tokens CI authenticates with: a bad bump locks the
+    // pipeline out of the project.
     {
       matchManagers: ["terraform"],
       matchDepTypes: ["module"],
       automerge: false,
     },
+    // OpenTofu is the engine every unit plans and applies with: only its
+    // patches merge on their own.
+    {
+      matchManagers: ["mise", "custom.regex"],
+      matchDepNames: ["opentofu"],
+      matchUpdateTypes: ["minor", "major"],
+      automerge: false,
+    },
+    // Renovate looks `required_version` up among Terraform releases, but the
+    // units run OpenTofu, whose versions don't follow Terraform's.
+    {
+      matchManagers: ["terraform"],
+      matchDepTypes: ["required_version"],
+      enabled: false,
+    },
+
+    // --- Groups ---------------------------------------------------------------
+    {
+      matchManagers: ["mise"],
+      groupName: "mise tools",
+    },
+    {
+      matchManagers: ["gitlabci", "gitlabci-include"],
+      groupName: "CI Images",
+    },
+    {
+      matchManagers: ["npm"],
+      matchUpdateTypes: ["patch", "minor"],
+      groupName: "npm non-major dependencies",
+    },
     // OpenTofu (mise.toml, mirrored in the component's opentofu_version input)
     // and the OpenTofu CI component (include ref, mirrored in its version
-    // input) move together, since a component release is what ships images for
-    // new OpenTofu versions. Changing tofu.gitlab-ci.yml alone plans no unit,
-    // so the tofu:plan label makes the MR plan them all. Each component release
-    // only accepts a fixed list of opentofu_version values, so
-    // separateMajorMinor: false keeps a component major in the same MR as an
-    // OpenTofu minor: split, each MR fails pipeline creation. Must stay after
-    // the mise rules: packageRules merge in order.
+    // input) move in one MR: each component release only accepts a fixed list
+    // of opentofu_version values, so bumping either alone fails pipeline
+    // creation, and separateMajorMinor: false keeps a component major with an
+    // OpenTofu minor. Changing tofu.gitlab-ci.yml alone plans no unit, hence
+    // tofu:plan. Must stay after the groups above to win.
     {
       matchDepNames: ["opentofu", "components/opentofu"],
       groupName: "opentofu",
       separateMajorMinor: false,
       addLabels: ["tofu:plan"],
-      automerge: false,
     },
-    // Majors always manual, regardless of manager.
+
+    // --- Repo-specific --------------------------------------------------------
     {
-      matchUpdateTypes: ["major"],
+      matchManagers: ["github-actions"],
+      groupName: "github actions",
+    },
+    // openapi-generator is the core library this plugin wraps: its minors can
+    // change the generated code.
+    {
+      matchManagers: ["gradle"],
+      matchPackageNames: ["org.openapitools:openapi-generator"],
+      matchUpdateTypes: ["minor"],
       automerge: false,
     },
   ],
