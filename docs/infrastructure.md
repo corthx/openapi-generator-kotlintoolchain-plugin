@@ -13,6 +13,7 @@ the GitLab UI: a manual change is reverted by the next apply.
 | --- | --- |
 | `labels` | Project labels, including `tofu:plan` / `tofu:apply` |
 | `issue-boards` | Project issue boards and their lists |
+| `project-settings` | Project settings and `main`'s protection |
 | `terraform-provider-bot` | Maintainer service account whose token (`GITLAB_TOFU_PROVIDER_TOKEN`) authenticates the GitLab provider in every unit |
 | `terraform-provider-rotator-bot` | Second maintainer account (`GITLAB_TOFU_PROVIDER_ROTATOR_TOKEN`), used only to rotate the provider bot's own token |
 | `tofu-bot` | Reporter account (`GITLAB_TOFU_MR_PLAN_TOKEN`) that posts plans as MR comments |
@@ -25,9 +26,7 @@ GitLab manages the state: each unit has its own encrypted state, named after the
 in code, and the OpenTofu CI component fills it in. No state file or `.terraform` directory is ever committed; the
 `.terraform.lock.hcl` files are.
 
-Out of scope: the `gitlab_project` resource (visibility, merge request settings, protected branches and tags). Adopting
-it would mean importing the live project, and an apply could end up reconfiguring it. The GitHub mirror
-(`.github/workflows/release.yml`) isn't managed here either.
+The GitHub mirror (`.github/workflows/release.yml`) isn't managed here.
 
 ## Day-to-day
 
@@ -64,7 +63,8 @@ fires before the job exists.
 ## Destroying the infrastructure
 
 Run a pipeline on the default branch with the `destroy_infra` input set to `true`. This exposes a manual `destroy`
-job per unit. Destroying `labels` and `issue-boards` deletes the project's labels and boards.
+job per unit, except `project-settings`, whose destroy would delete the project. Destroying `labels` and `issue-boards`
+deletes the project's labels and boards.
 
 ## Bootstrap
 
