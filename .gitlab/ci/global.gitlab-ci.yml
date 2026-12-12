@@ -14,7 +14,7 @@ default:
   # Runner's job shell would launch as `mise -c <script>` and mise would reject
   # the unknown `-c` flag before our script runs.
   image:
-    name: jdxcode/mise:2026.12.2-debian
+    name: jdxcode/mise:2026.12.3-debian
     entrypoint: [""]
 
 variables:
