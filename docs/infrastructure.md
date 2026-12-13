@@ -71,9 +71,7 @@ deletes the project's labels and boards.
 Done once, when the units were added (#57). Needed again only if the bots are destroyed, since every unit authenticates
 with a bot token that the bot units themselves create.
 
-1. Add `corthx/openapi-generator-kotlintoolchain-plugin` to the job token allowlist of `corthx/infrastructure`
-   (**Settings → CI/CD → Job token permissions**). Without it, `tofu init` fails with `403 Forbidden` on the module
-   registry. In this project, turn on **Infrastructure** (Terraform states) and **Environments** (**Settings → General
+1. In this project, turn on **Infrastructure** (Terraform states) and **Environments** (**Settings → General
    → Visibility, project features, permissions**). Without the first, `tofu init` fails with `HTTP remote state
    endpoint invalid auth`; the second is what scopes `GITLAB_TOFU_PROVIDER_ROTATOR_TOKEN` to the
    `terraform-provider-bot` jobs.

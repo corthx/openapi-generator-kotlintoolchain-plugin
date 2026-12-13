@@ -7,7 +7,7 @@ markdownlint-cli2 = { version = "0.24.0", depends = ["node"] }
 actionlint = "1.7.12"
 ktlint = "1.8.0"
 git-cliff = "2.14.2"
-opentofu = "1.12.6"
+opentofu = "1.13.11"
 pipx = { version = "1.18.16", depends = ["python"] }
 "pipx:yamllint" = { version = "1.38.0", depends = ["pipx"] }
 tflint = "0.65.0"
