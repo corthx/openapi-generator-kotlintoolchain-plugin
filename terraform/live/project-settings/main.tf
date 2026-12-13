@@ -21,7 +21,7 @@ provider "gitlab" {
 
 module "project_settings" {
   source  = "gitlab.com/corthx/project-settings/gitlab"
-  version = "0.0.8"
+  version = "0.0.10"
 
   project           = local.project
   name              = "openapi-generator-kotlintoolchain-plugin"
@@ -29,6 +29,7 @@ module "project_settings" {
   topics            = ["amper", "java", "kotlin", "kotlin-toolchain", "openapi", "openapi-generator"]
   visibility_level  = "public"
   mr_title_template = "<type>: %%{issue_title} #%%{issue_id}"
+  standard_badges   = ["pipeline", "release"]
 
   features = {
     forking  = "enabled"
