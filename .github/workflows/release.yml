@@ -34,7 +34,7 @@ jobs:
           args: --latest --strip all
 
       - name: Create GitHub release
-        uses: softprops/action-gh-release@v3.0.5
+        uses: softprops/action-gh-release@v3.0.6
         with:
           name: Release ${{ github.ref_name }}
           body: ${{ steps.cliff.outputs.content }}
