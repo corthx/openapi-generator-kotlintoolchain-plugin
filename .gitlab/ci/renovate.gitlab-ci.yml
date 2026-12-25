@@ -12,6 +12,7 @@ renovate:
     - .default-retry
     - .not-interruptible
     - .no-checkout
+  resource_group: renovate
   needs: []
   dependencies: []
   rules:
