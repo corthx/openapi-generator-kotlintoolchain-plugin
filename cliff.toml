@@ -38,15 +38,15 @@ sort_commits = "oldest"
 topo_order = false
 
 commit_parsers = [
-    { message = "^feat", group = "01~✨ Features" },
-    { message = "^fix", group = "02~🐛 Bug Fixes" },
-    { message = "^security", group = "03~🔒 Security" },
-    { message = "^perf", group = "04~⚡ Performance" },
-    { message = "^docs", group = "05~📚 Documentation" },
-    { message = "^refactor", skip = true },
-    { message = "^test", skip = true },
-    { message = "^chore", skip = true },
-    { message = "^style", skip = true },
+  { message = "^feat", group = "01~✨ Features" },
+  { message = "^fix", group = "02~🐛 Bug Fixes" },
+  { message = "^security", group = "03~🔒 Security" },
+  { message = "^perf", group = "04~⚡ Performance" },
+  { message = "^docs", group = "05~📚 Documentation" },
+  { message = "^refactor", skip = true },
+  { message = "^test", skip = true },
+  { message = "^chore", skip = true },
+  { message = "^style", skip = true },
 ]
 
 [bump]

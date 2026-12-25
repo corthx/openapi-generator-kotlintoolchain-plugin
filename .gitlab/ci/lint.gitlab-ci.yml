@@ -10,13 +10,12 @@ lint:
     - .toolset:lint
   cache:
     - !reference [".mise-cache", cache]
-    - !reference [".pre-commit-cache", cache]
     - !reference [".tflint-cache", cache]
   rules:
     - !reference [".lint:rules", rules]
   variables:
     # Full git history is required so the merge-base commit is reachable
-    # when pre-commit diffs against $CI_MERGE_REQUEST_DIFF_BASE_SHA.
+    # when prek diffs against $CI_MERGE_REQUEST_DIFF_BASE_SHA.
     GIT_DEPTH: "0"
   before_script:
     - !reference [".mise-before_script", before_script]

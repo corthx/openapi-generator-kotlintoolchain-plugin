@@ -94,76 +94,76 @@ settings live under `plugins.openapi-generator` in `module.yaml`.
 
 ### Direct one-to-one mappings
 
-| Gradle option                       | `module.yaml` setting             | Notes                                                                |
-|-------------------------------------|-----------------------------------|----------------------------------------------------------------------|
-| `generatorName`                     | `generatorName`                   | Same values (e.g. `kotlin`, `kotlin-server`, `java`, …).             |
-| `inputSpec` (local file)            | `inputSpec`                       | Path is resolved relative to the module root, not `$rootDir`.        |
-| `inputSpec` (URL)                   | `remoteInputSpec`                 | Split out into a separate setting; mutually exclusive.               |
-| `configFile`                        | `configFile`                      | JSON file; inline settings override file values.                     |
-| `auth`                              | `auth`                            | Used when fetching `remoteInputSpec`.                                |
-| `httpUserAgent`                     | `httpUserAgent`                   | Used when fetching `remoteInputSpec`.                                |
-| `verbose`                           | `verbose`                         |                                                                      |
-| `logToStderr`                       | `logToStderr`                     |                                                                      |
-| `dryRun`                            | `dryRun`                          |                                                                      |
-| `validateSpec`                      | `validateSpec`                    |                                                                      |
-| `skipValidateSpec`                  | `skipValidateSpec`                |                                                                      |
-| `cleanupOutput`                     | `cleanupOutput`                   |                                                                      |
-| `skipOverwrite`                     | `skipOverwrite`                   |                                                                      |
-| `globalProperties`                  | `globalProperties`                | Same `Map<String, String>` shape.                                    |
-| `configOptions`                     | `configOptions`                   |                                                                      |
-| `additionalProperties`              | `additionalProperties`            |                                                                      |
-| `packageName`                       | `packageName`                     |                                                                      |
-| `apiPackage`                        | `apiPackage`                      |                                                                      |
-| `modelPackage`                      | `modelPackage`                    |                                                                      |
-| `invokerPackage`                    | `invokerPackage`                  |                                                                      |
-| `modelNamePrefix`                   | `modelNamePrefix`                 |                                                                      |
-| `modelNameSuffix`                   | `modelNameSuffix`                 |                                                                      |
-| `apiNameSuffix`                     | `apiNameSuffix`                   |                                                                      |
-| `groupId`                           | `groupId`                         |                                                                      |
-| `id`                                | `id`                              |                                                                      |
-| `version`                           | `version`                         |                                                                      |
-| `library`                           | `library`                         |                                                                      |
-| `gitHost`                           | `gitHost`                         |                                                                      |
-| `gitUserId`                         | `gitUserId`                       |                                                                      |
-| `gitRepoId`                         | `gitRepoId`                       |                                                                      |
-| `releaseNote`                       | `releaseNote`                     |                                                                      |
-| `typeMappings`                      | `typeMappings`                    |                                                                      |
-| `instantiationTypes`                | `instantiationTypes`              |                                                                      |
-| `importMappings`                    | `importMappings`                  |                                                                      |
-| `languageSpecificPrimitives`        | `languageSpecificPrimitives`      | YAML list (e.g. `[Instant, LocalDate]`).                             |
-| `nameMappings`                      | `nameMappings`                    |                                                                      |
-| `parameterNameMappings`             | `parameterNameMappings`           |                                                                      |
-| `modelNameMappings`                 | `modelNameMappings`               |                                                                      |
-| `enumNameMappings`                  | `enumNameMappings`                |                                                                      |
-| `operationIdNameMappings`           | `operationIdNameMappings`         |                                                                      |
-| `schemaMappings`                    | `schemaMappings`                  |                                                                      |
-| `inlineSchemaNameMappings`          | `inlineSchemaNameMappings`        |                                                                      |
-| `inlineSchemaOptions`               | `inlineSchemaOptions`             |                                                                      |
-| `reservedWordsMappings`             | `reservedWordsMappings`           |                                                                      |
-| `serverVariables`                   | `serverVariables`                 |                                                                      |
-| `openapiNormalizer`                 | `openapiNormalizer`               |                                                                      |
-| `removeOperationIdPrefix`           | `removeOperationIdPrefix`         |                                                                      |
-| `skipOperationExample`              | `skipOperationExample`            |                                                                      |
-| `enablePostProcessFile`             | `enablePostProcessFile`           |                                                                      |
-| `templateDir`                       | `templateDir`                     | Resolved relative to the module root.                                |
-| `engine` / `templateEngine`         | `templateEngine`                  | `mustache` (default) or `handlebars`.                                |
-| `ignoreFileOverride`                | `ignoreFileOverride`              | Path to a custom `.openapi-generator-ignore` file.                   |
-| `openapiGeneratorIgnoreList`        | `openapiGeneratorIgnoreList`      | YAML list of gitignore-style patterns.                               |
+| Gradle option                | `module.yaml` setting        | Notes                                                         |
+| ---------------------------- | ---------------------------- | ------------------------------------------------------------- |
+| `generatorName`              | `generatorName`              | Same values (e.g. `kotlin`, `kotlin-server`, `java`, …).      |
+| `inputSpec` (local file)     | `inputSpec`                  | Path is resolved relative to the module root, not `$rootDir`. |
+| `inputSpec` (URL)            | `remoteInputSpec`            | Split out into a separate setting; mutually exclusive.        |
+| `configFile`                 | `configFile`                 | JSON file; inline settings override file values.              |
+| `auth`                       | `auth`                       | Used when fetching `remoteInputSpec`.                         |
+| `httpUserAgent`              | `httpUserAgent`              | Used when fetching `remoteInputSpec`.                         |
+| `verbose`                    | `verbose`                    |                                                               |
+| `logToStderr`                | `logToStderr`                |                                                               |
+| `dryRun`                     | `dryRun`                     |                                                               |
+| `validateSpec`               | `validateSpec`               |                                                               |
+| `skipValidateSpec`           | `skipValidateSpec`           |                                                               |
+| `cleanupOutput`              | `cleanupOutput`              |                                                               |
+| `skipOverwrite`              | `skipOverwrite`              |                                                               |
+| `globalProperties`           | `globalProperties`           | Same `Map<String, String>` shape.                             |
+| `configOptions`              | `configOptions`              |                                                               |
+| `additionalProperties`       | `additionalProperties`       |                                                               |
+| `packageName`                | `packageName`                |                                                               |
+| `apiPackage`                 | `apiPackage`                 |                                                               |
+| `modelPackage`               | `modelPackage`               |                                                               |
+| `invokerPackage`             | `invokerPackage`             |                                                               |
+| `modelNamePrefix`            | `modelNamePrefix`            |                                                               |
+| `modelNameSuffix`            | `modelNameSuffix`            |                                                               |
+| `apiNameSuffix`              | `apiNameSuffix`              |                                                               |
+| `groupId`                    | `groupId`                    |                                                               |
+| `id`                         | `id`                         |                                                               |
+| `version`                    | `version`                    |                                                               |
+| `library`                    | `library`                    |                                                               |
+| `gitHost`                    | `gitHost`                    |                                                               |
+| `gitUserId`                  | `gitUserId`                  |                                                               |
+| `gitRepoId`                  | `gitRepoId`                  |                                                               |
+| `releaseNote`                | `releaseNote`                |                                                               |
+| `typeMappings`               | `typeMappings`               |                                                               |
+| `instantiationTypes`         | `instantiationTypes`         |                                                               |
+| `importMappings`             | `importMappings`             |                                                               |
+| `languageSpecificPrimitives` | `languageSpecificPrimitives` | YAML list (e.g. `[Instant, LocalDate]`).                      |
+| `nameMappings`               | `nameMappings`               |                                                               |
+| `parameterNameMappings`      | `parameterNameMappings`      |                                                               |
+| `modelNameMappings`          | `modelNameMappings`          |                                                               |
+| `enumNameMappings`           | `enumNameMappings`           |                                                               |
+| `operationIdNameMappings`    | `operationIdNameMappings`    |                                                               |
+| `schemaMappings`             | `schemaMappings`             |                                                               |
+| `inlineSchemaNameMappings`   | `inlineSchemaNameMappings`   |                                                               |
+| `inlineSchemaOptions`        | `inlineSchemaOptions`        |                                                               |
+| `reservedWordsMappings`      | `reservedWordsMappings`      |                                                               |
+| `serverVariables`            | `serverVariables`            |                                                               |
+| `openapiNormalizer`          | `openapiNormalizer`          |                                                               |
+| `removeOperationIdPrefix`    | `removeOperationIdPrefix`    |                                                               |
+| `skipOperationExample`       | `skipOperationExample`       |                                                               |
+| `enablePostProcessFile`      | `enablePostProcessFile`      |                                                               |
+| `templateDir`                | `templateDir`                | Resolved relative to the module root.                         |
+| `engine` / `templateEngine`  | `templateEngine`             | `mustache` (default) or `handlebars`.                         |
+| `ignoreFileOverride`         | `ignoreFileOverride`         | Path to a custom `.openapi-generator-ignore` file.            |
+| `openapiGeneratorIgnoreList` | `openapiGeneratorIgnoreList` | YAML list of gitignore-style patterns.                        |
 
 ### Renamed / restructured
 
-| Gradle option            | `module.yaml` setting   | What changed                                                                  |
-|--------------------------|-------------------------|-------------------------------------------------------------------------------|
-| `inputSpecRootDirectory` | `inputSpecsDirectory`   | Same purpose (directory of `$ref`-able specs); name slightly different.       |
-| `inputSpec` (URL value)  | `remoteInputSpec`       | Remote specs use a dedicated setting; pair with `auth` / `httpUserAgent`.     |
+| Gradle option            | `module.yaml` setting | What changed                                                              |
+| ------------------------ | --------------------- | ------------------------------------------------------------------------- |
+| `inputSpecRootDirectory` | `inputSpecsDirectory` | Same purpose (directory of `$ref`-able specs); name slightly different.   |
+| `inputSpec` (URL value)  | `remoteInputSpec`     | Remote specs use a dedicated setting; pair with `auth` / `httpUserAgent`. |
 
 ### No equivalent (yet)
 
-| Gradle option                          | Status                                                                |
-|----------------------------------------|-----------------------------------------------------------------------|
-| `outputDir`                            | Not exposed — output directory is managed by the plugin (see below).  |
-| `removeOperationIdPrefixDelimiter`     | Not implemented yet.                                                  |
-| `removeOperationIdPrefixCount`         | Not implemented yet.                                                  |
+| Gradle option                      | Status                                                               |
+| ---------------------------------- | -------------------------------------------------------------------- |
+| `outputDir`                        | Not exposed — output directory is managed by the plugin (see below). |
+| `removeOperationIdPrefixDelimiter` | Not implemented yet.                                                 |
+| `removeOperationIdPrefixCount`     | Not implemented yet.                                                 |
 
 `generateApiTests` / `generateApiDocumentation` / `generateModelTests` /
 `generateModelDocumentation` are not exposed as dedicated settings — drive

@@ -8,7 +8,7 @@ separate what is needed everywhere from what is only useful locally.
 ## Configuration Files
 
 | File            | Purpose                                                                        |
-|-----------------|--------------------------------------------------------------------------------|
+| --------------- | ------------------------------------------------------------------------------ |
 | `mise.toml`     | Tools and tasks needed in both CI and local dev                                |
 | `mise.dev.toml` | Dev-only tools and hooks, loaded only when `MISE_ENV=dev`                      |
 | `mise.ci.toml`  | CI-only settings, loaded only when `MISE_ENV=ci`                               |
@@ -35,7 +35,7 @@ The project uses mise envs to load different configuration depending on the envi
 
 ## Adding Tasks
 
-Task definitions live in topical files under `.mise/` (e.g. `.mise/pre-commit.toml` groups pre-commit tasks). They are
+Task definitions live in topical files under `.mise/` (e.g. `.mise/prek.toml` groups prek tasks). They are
 loaded via the `[task_config] includes` array in `mise.toml`.
 
 When adding a new task:

@@ -109,12 +109,13 @@
   - mise.toml
   - mise.ci.toml
   - .mise/**/*
-  - .pre-commit-config.yaml
+  - prek.toml
   - .gitlab/ci/global.gitlab-ci.yml
   - .gitlab/ci/lint.gitlab-ci.yml
   - .editorconfig
-  - .markdownlint-cli2.yaml
-  - .yamllint.yaml
+  - .rumdl.toml
+  - .ryl.toml
+  - tombi.toml
   - terraform/.tflint.hcl
 
 # --- Composite rule sets (the public API — `!reference` these from jobs) ------
@@ -160,16 +161,16 @@
     - <<: *if-merge-request
       changes: *lint-toolchain-patterns
       variables:
-        LINT_TASK: "pre-commit:run:all"
+        LINT_TASK: "prek:run:all"
     - <<: *if-merge-request
       variables:
-        LINT_TASK: "pre-commit:run -- $CI_MERGE_REQUEST_DIFF_BASE_SHA $CI_COMMIT_SHA"
+        LINT_TASK: "prek:run -- $CI_MERGE_REQUEST_DIFF_BASE_SHA $CI_COMMIT_SHA"
     - <<: *if-default-branch
       variables:
-        LINT_TASK: "pre-commit:run:all"
+        LINT_TASK: "prek:run:all"
     - <<: *if-manual-run
       variables:
-        LINT_TASK: "pre-commit:run:all"
+        LINT_TASK: "prek:run:all"
 
 .lint:renovate-config:rules:
   rules:

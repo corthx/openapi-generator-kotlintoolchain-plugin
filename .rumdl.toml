@@ -1,0 +1,17 @@
+[global]
+exclude = [".gitlab/**", "**/.terraform/**"]
+
+[per-file-ignores]
+# Links to AGENTS.local.md, which is gitignored.
+"AGENTS.md" = ["MD057"]
+
+[MD009]
+br-spaces = 2
+
+[MD013]
+line-length = 120
+tables = false
+
+[MD060]
+enabled = true
+style = "aligned"

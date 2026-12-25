@@ -40,7 +40,7 @@ plugins:
 ```
 
 | Setting                      | Required | Description                                                                                                    |
-|------------------------------|----------|----------------------------------------------------------------------------------------------------------------|
+| ---------------------------- | -------- | -------------------------------------------------------------------------------------------------------------- |
 | `enabled`                    | yes      | Activates the plugin for this module.                                                                          |
 | `generatorName`              | yes      | The OpenAPI Generator target (e.g. `kotlin`, `kotlin-server`, …).                                              |
 | `inputSpec`                  | yes\*    | Path to a local OpenAPI spec file, relative to the module root. Mutually exclusive with `remoteInputSpec`.     |

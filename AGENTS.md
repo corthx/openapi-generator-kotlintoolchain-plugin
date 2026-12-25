@@ -69,6 +69,6 @@ by mise.
 Here are common commands:
 
 | Task  | Command          |
-|-------|------------------|
+| ----- | ---------------- |
 | Build | `./kotlin build` |
 | Test  | `./kotlin test`  |

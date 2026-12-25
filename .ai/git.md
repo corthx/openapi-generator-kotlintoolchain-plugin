@@ -86,7 +86,7 @@ When a change spans multiple concern types, split proactively before the first c
 Common concern boundaries:
 
 | Concern           | What it contains                                                                                                                                         |
-|-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Documentation     | `*.md` files (README, guides, changelogs), API docs — standalone doc-only changes, or docs that accompany a code change but are independently reviewable |
 | Implementation    | The functional change: plugin actions, models, business logic                                                                                            |
 | Tests             | Tests projects for the implementation — travel with the implementation commit unless the suite is large enough to warrant a dedicated commit             |
@@ -102,15 +102,15 @@ Do not skip or defer this step — documentation is part of the feature, not an 
 
 ## Pre-commit process
 
-This project uses pre-commit to ensure committed code is good enough.
+This project uses [prek](https://prek.j178.dev/) to ensure committed code is good enough.
 
-Pre-commit should already be installed by mise hooks, but you can make sure so by running `mise pre-commit:setup`
+Its Git hook should already be installed by mise hooks, but you can make sure so by running `mise prek:setup`.
 
 If committing fails, check the output for details — it is likely caused by one of the hooks.
 
 ### Linters not found (`Executable 'ktlint' not found`, etc.)
 
-The pre-commit hooks rely on tools managed by mise (ktlint, markdownlint-cli2, …). When the shell that runs
+The pre-commit hooks rely on tools managed by mise (ktlint, rumdl, …). When the shell that runs
 `git commit` does not have the mise shims in its PATH, the hooks fail with "Executable not found".
 
 Fix: run git commit through mise so all tools are available:

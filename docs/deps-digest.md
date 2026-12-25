@@ -21,9 +21,9 @@ mash all their notes into one blob).
 
 ## Required CI/CD variables
 
-| Variable                   | Required | How to obtain                                                                  |
-|----------------------------|----------|--------------------------------------------------------------------------------|
-| `DISCORD_DEPS_WEBHOOK_URL` | yes      | Discord channel *Edit Channel → Integrations → Webhooks → New Webhook*.        |
+| Variable                   | Required | How to obtain                                                           |
+| -------------------------- | -------- | ----------------------------------------------------------------------- |
+| `DISCORD_DEPS_WEBHOOK_URL` | yes      | Discord channel *Edit Channel → Integrations → Webhooks → New Webhook*. |
 
 Configure `DISCORD_DEPS_WEBHOOK_URL` under **Settings → CI/CD → Variables**
 as **masked** and **protected**. The job will fail loudly if the variable

@@ -42,7 +42,7 @@ include:
 .apply:
   extends: [.opentofu:apply]
   stage: apply
-  allow_failure: false # blocking manual: default-branch pipeline gates on apply
+  allow_failure: false  # blocking manual: default-branch pipeline gates on apply
 
 .destroy:
   extends: [.opentofu:destroy]
