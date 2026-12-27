@@ -27,7 +27,7 @@ semver tag:
 
 - A `feat:` commit bumps the minor version.
 - A `fix:`, `perf:`, `refactor:`, `docs:`, `test:`, `security:` commit bumps the patch version.
-- A commit with a breaking change footer bumps the major version.
+- A commit with a breaking change (`!` before the colon, or a footer) bumps the major version.
 
 Set the `VERSION` pipeline variable to override the bump (e.g. for the first release, or for a major bump that is
 not flagged in commit messages).
