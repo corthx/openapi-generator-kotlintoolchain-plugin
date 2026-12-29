@@ -139,6 +139,15 @@
       matchUpdateTypes: ["minor"],
       automerge: false,
     },
+    // Renovate looks Corretto up among Temurin releases, so its pins don't exist.
+    // TODO: Remove once fixed in Renovate:
+    // https://github.com/renovatebot/renovate/pull/48932#issuecomment-8201808505
+    {
+      matchManagers: ["mise"],
+      matchDepNames: ["java"],
+      rangeStrategy: "replace",
+      minimumReleaseAgeBehaviour: "timestamp-optional",
+    },
     // GitLab's module registry gives no release dates (renovatebot/renovate#48256).
     {
       matchDatasources: ["terraform-module"],
